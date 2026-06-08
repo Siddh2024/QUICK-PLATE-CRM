@@ -182,6 +182,7 @@ const Home = () => {
   const cartItemCount = getCartItemCount();
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [activeSort, setActiveSort] = useState('Recommended');
+  const [activePriceFilters, setActivePriceFilters] = useState([]);
   const [currentBanner, setCurrentBanner] = useState(0);
 
   const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);
@@ -315,6 +316,10 @@ const Home = () => {
       });
     }
 
+    if (activePriceFilters.length > 0) {
+      result = result.filter(r => activePriceFilters.includes(r.price));
+    }
+
     if (activeSort === 'Rating') {
       result = [...result].sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
     } else if (activeSort === 'Delivery Time') {
@@ -322,7 +327,7 @@ const Home = () => {
     }
     
     return result;
-  }, [restaurants, searchQuery, activeCategory, activeSort]);
+  }, [restaurants, searchQuery, activeCategory, activeSort, activePriceFilters]);
 
   const filteredTrending = useMemo(() => {
     if (!searchQuery) return TRENDING;
@@ -857,10 +862,34 @@ const Home = () => {
                 <h4>Price Range</h4>
                 <div className="filter-chips">
                   {['$', '$$', '$$$', '$$$$'].map(price => (
-                    <button key={price} className="filter-chip">{price}</button>
+                    <button
+                      key={price}
+                      className={`filter-chip ${activePriceFilters.includes(price) ? 'active' : ''}`}
+                      onClick={() => {
+                        lightTap();
+                        setActivePriceFilters(prev =>
+                          prev.includes(price)
+                            ? prev.filter(p => p !== price)
+                            : [...prev, price]
+                        );
+                      }}
+                    >
+                      {price}
+                    </button>
                   ))}
                 </div>
               </div>
+
+              {activePriceFilters.length > 0 && (
+                <div className="filter-section" style={{ border: 'none', paddingTop: 0 }}>
+                  <button
+                    className="filter-clear-btn"
+                    onClick={() => { lightTap(); setActivePriceFilters([]); }}
+                  >
+                    Clear price filters
+                  </button>
+                </div>
+              )}
 
               <div className="filter-actions">
                 <button 

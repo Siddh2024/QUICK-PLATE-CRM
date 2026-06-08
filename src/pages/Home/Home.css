@@ -1225,6 +1225,20 @@
   box-shadow: 0 4px 12px rgba(251, 126, 24, 0.25);
 }
 
+.filter-clear-btn {
+  background: none;
+  border: none;
+  color: #EF4444;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0.25rem 0;
+  cursor: pointer;
+}
+
+.filter-clear-btn:hover {
+  text-decoration: underline;
+}
+
 .filter-actions {
   margin-top: 2rem;
 }
